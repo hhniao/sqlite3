@@ -24,14 +24,9 @@ func E(err error) string {
 }
 
 func TestVFS(t *testing.T) {
-	tmpdir := os.TempDir()
-	tmpdbdir, err := os.MkdirTemp(tmpdir, "canary-*.db")
-	if err != nil {
-		t.Fatalf("unexpected failure to create a temporary directory, %s", err.Error())
-	}
-	defer os.RemoveAll(tmpdbdir)
-
 	const dbname = "canary.db"
+
+	tmpdbdir := t.TempDir()
 
 	func() {
 		db, err := sql.Open("sqlite", "file:"+filepath.Join(tmpdbdir, dbname))
